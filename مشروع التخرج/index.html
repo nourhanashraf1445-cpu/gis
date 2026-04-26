@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع برنامج مساحة ونظم المعلومات الجغرافية _ جامعة الزقازيق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --text-light: #ecf0f1;
+            --bg-light: #f4f7f6;
+            --icon-red: #e74c3c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .logo-box img {
+            max-height: 110px;
+            width: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .title-box { flex: 2; min-width: 300px; padding: 10px; }
+
+        .supervisors-container {
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .supervisor-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .supervisor-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .supervisor-card i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .supervisor-label {
+            font-size: 0.8rem;
+            display: block;
+            color: #bdc3c7;
+        }
+
+        .supervisor-name {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            margin: 15px 0 5px 0;
+            font-weight: 700;
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .study-date {
+            display: block;
+            font-size: 1.9rem;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            opacity: 1;
+            margin-top: 5px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: -40px auto 40px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .badge {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .about-study {
+            background: #f8f9fa;
+            border-right: 6px solid var(--accent-color);
+            padding: 25px;
+            margin-bottom: 35px;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            margin-top: 45px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 12px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .map-card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .map-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .map-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--icon-red);
+        }
+
+        .view-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        footer { text-align: center; padding: 40px; color: #7f8c8d; background: #f1f1f1; margin-top: 60px; font-weight: 500;}
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; }
+            h1 { font-size: 1.6rem; }
+            .study-date { font-size: 1.5rem; }
+            .supervisors-container { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-box">
+                <img src="شعار جامعة الزقازيق.png" alt="شعار جامعة الزقازيق">
+            </div>
+            
+            <div class="title-box">
+                <span class="university-name" style="font-size: 1.2rem; opacity: 0.9;">جامعة الزقازيق - كلية الآداب</span>
+                <br>
+                <div class="badge">برنامج المساحة ونظم المعلومات الجغرافية</div>
+                
+                <div class="supervisors-container">
+                    <div class="supervisor-card">
+                        <i class="fas fa-user-tie"></i>
+                        <div>
+                            <span class="supervisor-label">تحت إشراف</span>
+                            <span class="supervisor-name">أ.م.د/ محمد مهدي</span>
+                        </div>
+                    </div>
+                    <div class="supervisor-card">
+                        <i class="fas fa-user-tie"></i>
+                        <div>
+                            <span class="supervisor-label">تحت إشراف</span>
+                            <span class="supervisor-name">د/ محمد حسن</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h1>دراسة التغيرات على جانبي طريق القاهرة - الإسماعيلية الصحراوي</h1>
+                <span class="study-date">( 2005 - 2025 )</span>
+            </div>
+
+            <div class="logo-box">
+                <img src="photo_2026-04-22_20-29-15.jpg" alt="شعار برنامج المساحة">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="about-study">
+            <h3 class="section-title" style="margin-top: 0; color: var(--accent-color);"><i class="fas fa-info-circle"></i> نبذة عن الدراسة</h3>
+            <p style="font-size: 1.15rem; color: #34495e;">
+                تستخدم هذه الدراسة تقنيات الاستشعار عن بعد ونظم المعلومات الجغرافية لتحليل التغيرات المكانية التي شهدها محور طريق القاهرة - الإسماعيلية الصحراوي،
+            </p>
+        </div>
+
+        <div class="maps-section">
+            <h3 class="section-title"><i class="fas fa-history"></i> الخرائط المصنفة (2005 - 2025)</h3>
+            <div class="maps-grid">
+                <div class="map-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>خريطة عام 2005</strong>
+                    <a href="2005.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>خريطة عام 2010</strong>
+                    <a href="2010.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>خريطة عام 2015</strong>
+                    <a href="2015.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>خريطة عام 2020</strong>
+                    <a href="2020.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <strong>خريطة عام 2025</strong>
+                    <a href="2025.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="maps-section">
+            <h3 class="section-title"><i class="fas fa-layer-group"></i> عوامل الملائمة</h3>
+            <div class="maps-grid">
+                <div class="map-card">
+                    <i class="fas fa-wind"></i>
+                    <strong>خريطة الرياح</strong>
+                    <a href="الرياح.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                    <strong>خريطة الأمطار</strong>
+                    <a href="الامطار.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-mountain"></i>
+                    <strong>خريطة الانحدار (Slope)</strong>
+                    <a href="slope.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-seedling"></i>
+                    <strong>الغطاء النباتي (NDVI)</strong>
+                    <a href="NDVI.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-water"></i>
+                    <strong>مؤشر الرطوبة (Humidity)</strong>
+                    <a href="humidity index.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>تدهور التربة</strong>
+                    <a href="تدهور التربة.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-flask"></i>
+                    <strong>مؤشر الملوحة (NDSI)</strong>
+                    <a href="Normalized Difference Salinity Index.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <strong>أنواع التربة (Soil Type)</strong>
+                    <a href="soil type.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="maps-section">
+            <h3 class="section-title">
+                <i class="fas fa-chart-line" style="color: var(--icon-red);"></i> نتائج الملائمة
+            </h3>
+            <div class="maps-grid">
+                <div class="map-card">
+                    <i class="fas fa-city"></i>
+                    <strong>ملائمة إنشاء مدينة جديدة</strong>
+                    <a href="ملائمة لانشاء مدينة جديدة.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-tractor"></i>
+                    <strong>استصلاح الأراضي الزراعية</strong>
+                    <a href="استصلاح الاراضي الزراعية.pdf" target="_blank" class="view-btn">عرض الملف</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="maps-section">
+            <h3 class="section-title">
+                <i class="fas fa-images" style="color: var(--icon-red);"></i> الإخراج
+            </h3>
+            <div class="maps-grid">
+                <div class="map-card">
+                    <i class="fas fa-map"></i>
+                    <strong>تصنيف الأراضي 2005</strong>
+                    <a href="تصنيف الاراضي 2005.jpg" target="_blank" class="view-btn">عرض الصورة</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-map"></i>
+                    <strong>تصنيف الأراضي 2010</strong>
+                    <a href="تصنيف الاراضي 2010.jpg" target="_blank" class="view-btn">عرض الصورة</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-map"></i>
+                    <strong>تصنيف الأراضي 2015</strong>
+                    <a href="تصنيف الاراضي 2015.jpg" target="_blank" class="view-btn">عرض الصورة</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-map"></i>
+                    <strong>تصنيف الأراضي 2020</strong>
+                    <a href="تصنيف الاراضي 2020.jpg" target="_blank" class="view-btn">عرض الصورة</a>
+                </div>
+                <div class="map-card">
+                    <i class="fas fa-atlas"></i>
+                    <strong>خريطة المحافظات</strong>
+                    <a href="محافظات.jpg" target="_blank" class="view-btn">عرض الصورة</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 جميع الحقوق محفوظة | برنامج المساحة ونظم المعلومات الجغرافية - جامعة الزقازيق
+    </footer>
+
+</body>
+</html>
